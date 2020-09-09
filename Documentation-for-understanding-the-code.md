@@ -4,9 +4,24 @@ Let's assume you have cloned the ReactiveCalculator repository. You have install
 
 Now you want to know where to start to understand or modify the code.
 
-ReactiveCalculator is written in C# using ALA (Abstraction layered Architecture).
+## A brief introduction to ALA
+
+ReactiveCalculator is written in C# using ALA (Abstraction Layered Architecture).
 
 There is a book sized website about ALA (https://abstractionlayeredarchitecture.com)
 
+But you don't need to read the book. We will describe the resulting ReactiveCalculator structure here:
+
+ReactiveCalculator is built from several generic components called DomainAbstractions. Think of them like little integrated circuits that can be wired together. All these components are in a folder called DomainAbstractions.
+
+These components are wired together by an XMind diagram. There are several Xmind diagrams for different versions of the calculator as it developed. You can start with the simpler ones and see how the project developed. All the diagrams use the same set of components.
+
+The Xmind diagram is compiled into code using a tool called XMindParser. This gnerated code can be found the file Application.cs. It is in a marked section. You can clearly see the generated code. It has a lot of "WireTo" calls. There is a section for each Xmind diagram, although only one of them can be run at a time. Near the top of Application.cs, you can uncomment the function call for the one you want to run.
 
 
+
+
+
+
+
+## The abstractions
