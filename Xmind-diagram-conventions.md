@@ -6,7 +6,7 @@
 
 * Your diagram should have **"Root"** as the root topic (**not "DataLink"**, that was for an older version of the parser), with a child called "Application".  All instances that you wish to convert into code must be descendants of this Application node.
   Floating topics are ignored by the parser.
-  ![rootandfloatingtopics](images/rootandfloatingtopics.PNG)
+  ![rootandfloatingtopics](Images/rootandfloatingtopics.PNG)
 
 * The following order should always be followed: 
   Instance A -> AcceptedPortOfA -> ImplementedPortOfB -> Instance B
