@@ -18,6 +18,12 @@ These components are wired together by an XMind diagram. There are several Xmind
 
 The Xmind diagram is compiled into code using a tool called XMindParser. This gnerated code can be found the file Application.cs. It is in a marked section. You can clearly see the generated code. It has a lot of "WireTo" calls. There is a section for each Xmind diagram, although only one of them can be run at a time. Near the top of Application.cs, you can uncomment the function call for the one you want to run.
 
+Click on 'release' on the main ReactiveCalculator page of Github or click on this link:
+
+https://github.com/john-spray/ReactiveCalculator/releases
+
+Click "Download the XMindParser here" to download it. Save it anywhere on your computer. 
+In a Windows Explorer window, unzip it so that the tool's executable is ready to use.
 
 
 
