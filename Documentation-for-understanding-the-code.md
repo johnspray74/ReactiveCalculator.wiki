@@ -26,7 +26,9 @@ If you had a simple diagram with two nodes of types A and B wired together, the 
 
     new A().WireTo(new B());
 
-So there is nothing mysterious about the code it generates. What the WireTo method does is a little bit magic though.
+There will be one line of code like that for every wire in the diagram.
+So there is nothing mysterious about the code it generates.
+What the WireTo method does is a little bit magic though.
 
 ## WireTo()
 
@@ -40,7 +42,7 @@ And B implements ISomeInterface.
 
 What the line of code above actually achieves (via reflection in the WireTo method) is:
 
-    new(A).output = (ISomeInterface) new(B);
+    new A().output = (ISomeInterface) new B();
 
 Ok so that's pretty much all that WireTo() does. It is an extension method that can work on any type of object. Oh it can wire up lists of Interfaces as well. You may be thinking that the field "output" is private. It's private so that output cannot be touched by anything other than WireTo(). That's just how you set up two classes so that they can be wired together.
 
