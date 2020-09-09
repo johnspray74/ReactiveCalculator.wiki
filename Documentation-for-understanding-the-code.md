@@ -34,11 +34,11 @@ A and B are plain old C# classes.
 
 Let's say A has a line inside it:
 
-    private ISomeInterface output
+    private ISomeInterface output;
 
 And B implements ISomeInterface.
 
-What line of code above actually does (via reflection in the WireTo method) is:
+What the line of code above actually achieves (via reflection in the WireTo method) is:
 
     new(A).output = (ISomeInterface) new(B);
 
@@ -68,25 +68,16 @@ Requirements Abstractions can also instantiate Domain Abstractions.
 DomainAbstractions use the interfaces in ProgrammingParadigms (either a private field of the interface type, or implements the interface).
 Anything can use the Library. The main thing in teh library is the WireTo() method.
 
+## Generation of code from Xmind diagrams
 
+There are several Xmind diagrams for different versions of the calculator as it developed. They are all in the Application folder. You can start with the simpler ones and see how the project developed. All the diagrams use the same set of DomainAbstractions.
 
+The generated code goes into Application.cs in the Application folder in a specially marked section. There is a section for each Xmind diagram version.
+To change from one diagram to another, just specify which diagram you want in the code generation tool, and uncomment the relevant function call in Application.cs. 
 
+## Code generation tool
 
-
-
-
-
-
-
-
-
-
-
-
-
-There are several Xmind diagrams for different versions of the calculator as it developed. You can start with the simpler ones and see how the project developed. All the diagrams use the same set of components.
-
-The Xmind diagram is compiled into code using a tool called XMindParser. This generated code can be found the file Application.cs. It is in a marked section. You can clearly see the generated code. It has a lot of "WireTo" calls. There is a section for each Xmind diagram, although only one of them can be run at a time. Near the top of Application.cs, you can uncomment the function call for the one you want to run.
+The Xmind diagram is compiled into code using a tool called XMindParser. It is a portable exe. When you run it, you just browse to the Xmind diagram file you want, and browse to the .CS file you want the generated code to go it. In our case, we always put it into Application.cs.
 
 Click on 'release' on the main ReactiveCalculator page of Github or click on this link:
 
@@ -95,9 +86,30 @@ https://github.com/john-spray/ReactiveCalculator/releases
 Click "Download the XMindParser here" to download it. Save it anywhere on your computer. 
 In a Windows Explorer window, unzip it so that the tool's executable is ready to use.
 
-
-
-
-
-
 ## The abstractions
+
+ALA is designed to make it really clear what you need to know to read code. Basically you learn what the abstractions do. Not how they work, just what they do. Good abstractions should be easy to learn. Since we want to understand the Application (the diagrams), we need to know the abstractions they  use. Most of them are in the Domain Abstractions, so we will start there.
+
+
+
+### Domain Abstractions
+
+Domain Abstractions have 'ports'. Ports are implemented either as private field of some interface, or an implementation of some interface - exactly what we described in the WireTo() section above. WireTo() is therefore said to wire up ports.
+
+Understanding a domain abstraction means having a brief discussion of what it does, and understand it's ports.
+ 
+The class that implements the port with a private field is called the "A side". The class that implements a port by implementing it's interface type is called the "B side". A sides must be wired to B sides. If the interface is IDataFLow, the A side sends the data and the B side receives the data.
+
+To see all the domain abstractions and all their ports, open template.xmind, which is in the Application\Reference folder. The Abstractions themselves are the blue nodes. The other nodes are the ports. Unfortunately Xmind limits us to putting 1 port on the left and the rest on the right. So we use < and > signs to indicate the direction of dataflow for the IDataFlow interface. Generally the < and > signs give the A side to B side direction.
+
+This template.xmind is useful, because you can copy and paste an abstraction from the template Xmind diagram into another Xmind diagram to make an instance. All the ports will also be copied.
+
+Unfortunately the descriptions of the abstractions are not in the templates diagram. So we will give them here.
+
+
+### Programming Paradigms
+
+
+
+
+
