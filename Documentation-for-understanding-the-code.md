@@ -6,5 +6,7 @@ Now you want to know where to start to understand or modify the code.
 
 ReactiveCalculator is written in C# using ALA (Abstraction layered Architecture).
 
-There is a book sized website about ALA 
+There is a book sized website about ALA (https://abstractionlayeredarchitecture.com)
+
+
 
