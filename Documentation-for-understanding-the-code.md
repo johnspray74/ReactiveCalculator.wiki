@@ -1,6 +1,6 @@
 # Pre-requisites for understanding ReactiveCalculator code.
 
-Let's assume you have cloned the ReactiveCalculator repository. You have installed the Roslyn dependency in Visual Studio as instructed in the readme.md. And you are able to run the calculator.
+Let's assume you have cloned the ReactiveCalculator repository and you are able to run the calculator in Visual Studio.
 
 Now you want to know where to start to understand or modify the code.
 
