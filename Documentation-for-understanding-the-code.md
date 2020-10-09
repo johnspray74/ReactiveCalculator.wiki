@@ -64,10 +64,9 @@ ALA uses layers of abstractions. These are the layers:
 The layers become more abstract (more widely reusable) as you go down. 
 Dependencies are only allowed to go down the layers, not across or up.
 
-The Application (the diagram) instantiates and wires Requirements Abstractions and Domain Abstractions.
-Requirements Abstractions can also instantiate Domain Abstractions.
-DomainAbstractions use the interfaces in ProgrammingParadigms (either a private field of the interface type, or implements the interface).
-Anything can use the Library. The main thing in teh library is the WireTo() method.
+The Application layer has the application (the diagram) that instantiates and wires Domain Abstractions.
+DomainAbstractions use the interfaces in the ProgrammingParadigms layer.
+The library layer is where the WireTo() extension method resides.
 
 ## Generation of code from Xmind diagrams
 
