@@ -50,7 +50,7 @@ Of course we don't use ISomeInterface, that was just a dummy interface to discus
 
 ## Interfaces
 
-We use a small number of very useful interfaces for wiring together instances of abstractions (objects) such as IDataFlow<T>. IDataFlow<T>, as its name suggests, allows data to be sent from object to object. It is a "dataflow" programming paradigm. All the interfaces we use are in the ProgrammignParadigms folder. Another important interface is IUI, which allows you to wire up the IUI layout. If you look at the Xmind diagrams, you will see both UI and data flows lines between the objects to build a calculator.
+We use a small number of very useful interfaces for wiring together instances of abstractions (objects) such as IDataFlow<T>. IDataFlow<T>, as its name suggests, allows data to be sent from object to object. It is a "dataflow" programming paradigm. All the interfaces we use are in the ProgrammignParadigms folder. Another important interface is IUI, which allows you to express the User interface layout. If you look at the Xmind diagrams, you will see both IUI and IDataFlow lines between the objects to build a calculator.
 
 ## Layers
 
