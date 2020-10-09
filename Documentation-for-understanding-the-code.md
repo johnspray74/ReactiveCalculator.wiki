@@ -57,7 +57,6 @@ We use a small number of very useful interfaces for wiring together instances of
 ALA uses layers of abstractions. These are the layers:
 
     Application
-    RequirementAbstractions
     DomainAbstractions
     Programming paradigms
     Library
