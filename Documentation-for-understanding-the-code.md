@@ -22,13 +22,13 @@ The only reason we use Xmind is that it lays itself out as you add nodes. This i
 
 The Xmind diagram needs to conform to some conventions to allow the automatic generate of wiring code. These conventions are documented here. [Xmind diagram conventions](https://github.com/john-spray/ReactiveCalculator/wiki/Xmind-diagram-conventions).
 
-If you had a simple diagram with two nodes of types A and B wired together, the generated code looks pretty much like this:
+If you had a simple diagram with two instances of types A and B wired together, the generated code looks pretty much like this:
 
     new A().WireTo(new B());
 
 There will be one line of code like that for every wire in the diagram.
 So there is nothing mysterious about the code it generates.
-What the WireTo method does is a little bit magic though.
+What the WireTo method does is a little bit magic though:
 
 ## WireTo()
 
