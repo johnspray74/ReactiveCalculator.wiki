@@ -77,9 +77,9 @@ To change from one diagram to another, just specify which diagram you want in th
 
 ## Code generation tool
 
-The Xmind diagram is compiled into code using a tool called XMindParser. It is a portable exe. When you run it, you just browse to the Xmind diagram file you want, and browse to the .CS file you want the generated code to go it. In our case, we always put it into Application.cs.
+The Xmind diagram is compiled into code using a tool called XMindParser. It is a portable exe. When you run it, you just browse to the Xmind diagram file you want, and browse to the .CS file you want the generated code to go into. In our case, we have one diagram that has its generated code into Application.cs, and one diagram which has its code go into CalculatorRow.cs.
 
-Click on 'release' on the main ReactiveCalculator page of Github or click on this link:
+To get the tool, click on 'release' on the main ReactiveCalculator page of Github or click on this link:
 
 https://github.com/john-spray/ReactiveCalculator/releases
 
@@ -88,23 +88,57 @@ In a Windows Explorer window, unzip it so that the tool's executable is ready to
 
 ## The abstractions
 
-ALA is designed to make it really clear what you need to know to read code. Basically you learn what the abstractions do. Not how they work, just what they do. Good abstractions should be easy to learn. Since we want to understand the Application (the diagrams), we need to know the abstractions they  use. Most of them are in the Domain Abstractions, so we will start there.
-
-
+ALA is designed to make it really clear what you need to know to read code. Basically you learn what the abstractions do at a conceptual level, not how they work. Good abstractions should be easy to learn. Since we want to understand the Application (the diagrams), we need to know the abstractions they  use. Most of them are in the Domain Abstractions, so we will start there.
 
 ### Domain Abstractions
 
 Domain Abstractions have 'ports'. Ports are implemented either as private field of some interface, or an implementation of some interface - exactly what we described in the WireTo() section above. WireTo() is therefore said to wire up ports.
 
-Understanding a domain abstraction means having a brief discussion of what it does, and understand it's ports.
+Understanding a domain abstraction means having a brief discussion of what it does, and understand its ports.
  
-The class that implements the port with a private field is called the "A side". The class that implements a port by implementing it's interface type is called the "B side". A sides must be wired to B sides. If the interface is IDataFLow, the A side sends the data and the B side receives the data.
+A class that implements a port with a private field is called the "A side". A class that implements a port by implementing its interface type is called the "B side". "A sides" must be wired to "B sides". If the interface is IDataFLow, the A side sends the data and the B side receives the data.
 
-To see all the domain abstractions and all their ports, open template.xmind, which is in the Application\Reference folder. The Abstractions themselves are the blue nodes. The other nodes are the ports. Unfortunately Xmind limits us to putting 1 port on the left and the rest on the right. So we use < and > signs to indicate the direction of dataflow for the IDataFlow interface. Generally the < and > signs give the A side to B side direction.
+To see all the domain abstractions and all their ports, open template.xmind, which is in the Application\Reference folder. The Abstractions themselves are the blue nodes. The other nodes are the ports. Unfortunately Xmind limits us to putting 1 port on the left and the rest on the right. So we use < and > signs to indicate the direction of dataflow for the IDataFlow interface. Generally the < and > signs indicate the "A side" to "B side" direction.
 
-This template.xmind is useful, because you can copy and paste an abstraction from the template Xmind diagram into another Xmind diagram to make an instance. All the ports will also be copied.
+This template.xmind is useful, because you can copy an abstraction from it and paste it into your application's Xmind diagram. All the ports will also be copied.
 
-Unfortunately the descriptions of the abstractions are not in the templates diagram. So we will give them here.
+Unfortunately the descriptions of the abstractions are not in templates.xmind, which they should be. This is being addressed in the new tool. So we will give them here.
+
+##### TextBox
+
+Fits somewhere in the UI. When the user enters text into it, it comes out the output port which is an IDataFlow<string>.
+
+##### Text
+
+Fits somewhere in the UI. Displays text. When data arrives at its input port, the data is displayed.
+
+##### Formula
+
+Has an input port that receives a string which can be a formula like (2+3)*4 or Sin(42.0). The result of the formula comes out on a part called output which is an IDataFlow<double>. 
+
+The formula can be a lambda expression like (a,b)=>a+2*b. The lambda expression will be evaluated. The value for the first argument of the expression comes from an input port called operands, which is a list of IDataFlow<double>. The value for the second argument comes from the second operand in the list, etc. There can be any number of arguments and corresponding operands. The formula in the lambda expression is currently limited to using a maximum of six of the arguments. I need to fix this.
+
+##### Concatenate
+
+Has a port called inputs which are IDataFlow<string>. Has a configuration called Separator. Concatenates all the input strings, separating them with the separator string. The result comes out the output port, which is an IDataFlow<string>.
+
+##### MainWindow
+
+The outer window for an application UI. has a port called children of type IUI. 
+
+##### Horizontal
+
+Arranges its children horizontally. Has a pot called children and a port called parent. The parent should be wired to another UI abstraction instance such MainWindow.
+
+##### vertical
+
+Same as Horizontal except for one difference. I wonder if you can guess what the difference is.
+
+##### StringFormat
+
+Has a configured format string which is output on a part called output which has type IDataFlow<string>. If there are curly braces in the format string, they are substituted with strings from the inputs port. Has a port called inputs, to which can be wired multiple inputs of type IDatFlow<string>. Also has a port called input that can only have one thing wired to it. "{0}" in the format string is substituted with the string on port input. "{1}", and so on are substituted with input strings coming in on port inputs.
+
+
 
 
 ### Programming Paradigms
