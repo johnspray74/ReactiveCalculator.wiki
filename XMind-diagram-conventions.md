@@ -1,4 +1,4 @@
-# XMind Zen Parser Conventions
+# XMindParser Conventions
 
 * **Last updated on 01/09/2020**
 
